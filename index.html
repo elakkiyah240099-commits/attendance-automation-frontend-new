@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Attendance Automation - Face Recognition</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Attendance Automation using Face Recognition</h1>
+    <div class="card">
+      <input type="text" id="studentName" placeholder="Enter your name (for registration)">
+      <div class="buttons">
+        <button id="registerBtn">Register Face</button>
+        <button id="markBtn">Mark Attendance</button>
+      </div>
+      <p id="message"></p>
+    </div>
+  </div>
+
+  <script>
+    const msg = document.getElementById('message');
+
+    document.getElementById("registerBtn").addEventListener("click", async () => {
+      const name = document.getElementById("studentName").value.trim();
+      if (!name) { msg.innerText = "Please enter a name to register."; return; }
+      try {
+        const res = await fetch("http://localhost:8182/register?name=" + encodeURIComponent(name));
+        const text = await res.text();
+        msg.innerText = text;
+      } catch (e) {
+        msg.innerText = "Server not running or network error.";
+      }
+    });
+
+    document.getElementById("markBtn").addEventListener("click", async () => {
+      try {
+        const res = await fetch("http://localhost:8182/mark");
+        const text = await res.text();
+        msg.innerText = text;
+      } catch (e) {
+        msg.innerText = "Server not running or network error.";
+      }
+    });
+  </script>
+</body>
+</html>
